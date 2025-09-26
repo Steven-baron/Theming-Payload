@@ -19,13 +19,27 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      afterDashboard: ['./components/NavTest.tsx'],
+      Nav: './components/sidebar.tsx#AppSidebar',
+      views: {
+        dashboard: {
+          Component: './components/test/Dashboard.tsx',
+        },
+        account: {
+          Component: './components/Action.tsx',
+        },
+      },
+    },
   },
   collections: [Users, Media],
+
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
+
   db: sqliteAdapter({
     client: {
       url: process.env.DATABASE_URI || '',
